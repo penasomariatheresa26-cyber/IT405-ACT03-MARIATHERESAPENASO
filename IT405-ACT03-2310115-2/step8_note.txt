@@ -1,0 +1,3 @@
+STEP 8 -- add parent(luis, luis) and ask for all ancestors again:
+RuntimeError: depth bound of 60 rule steps reached -- the search keeps going deeper without the goal getting smaller
+without the depth bound -> RecursionError: maximum recursion depth exceeded

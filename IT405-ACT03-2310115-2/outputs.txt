@@ -1,0 +1,49 @@
+FACTS:
+parent(rey, pia).
+parent(pia, mara).
+parent(rey, sela).
+parent(pia, hugo).
+parent(hugo, jom).
+parent(jom, tino).
+parent(hugo, luis).
+parent(rey, gina).
+
+RULES:
+  grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+  ancestor(X, Z)    :- parent(X, Z).
+  ancestor(X, Z)    :- parent(X, Y), ancestor(Y, Z).
+
+STEP 3 matches(('parent', 'X', 'ben'), fact) on every fact:
+  no match: ben is not in my facts (None every time)
+  with ('parent', 'X', 'jom'): [{'X': 'hugo'}]
+  empty binding match: {} -> {} is a match, not a failure
+
+STEP 6 -- grandparents (5):
+  grandparent(hugo, tino)
+  grandparent(pia, jom)
+  grandparent(pia, luis)
+  grandparent(rey, hugo)
+  grandparent(rey, mara)
+
+STEP 7 -- ancestors (17):
+  ancestor(hugo, jom)
+  ancestor(hugo, luis)
+  ancestor(hugo, tino)
+  ancestor(jom, tino)
+  ancestor(pia, hugo)
+  ancestor(pia, jom)
+  ancestor(pia, luis)
+  ancestor(pia, mara)
+  ancestor(pia, tino)
+  ancestor(rey, gina)
+  ancestor(rey, hugo)
+  ancestor(rey, jom)
+  ancestor(rey, luis)
+  ancestor(rey, mara)
+  ancestor(rey, pia)
+  ancestor(rey, sela)
+  ancestor(rey, tino)
+
+STEP 8 add parent(luis, luis) and ask for all ancestors again:
+  RuntimeError: depth bound of 60 rule steps reached — the search keeps going deeper without the goal getting smaller
+  without the depth bound -> RecursionError: maximum recursion depth exceeded
